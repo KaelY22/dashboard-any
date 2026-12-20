@@ -1,88 +1,88 @@
 # Dashboard Any Moon's 🌙
 
-Página de fanpage para la creadora **Any Moon's** — fandubs, covers y su comunidad, todo en un solo lugar.
+Fanpage for the creator **Any Moon's** — fandubs, covers and her community, all in one place.
 
-Dashboard oficial de contenido: muestra los fandubs por YouTube, contenido "clandestino" que no puede estar en la plataforma, redes sociales y el estado del servidor de Discord. Todo el contenido se administra desde un **panel privado** y se sirve por una API con Cloudflare Workers + D1.
+Official content dashboard: shows YouTube fandubs, "clandestine" content that can't be on the platform, social media links and the Discord server status. All content is managed from a **private panel** and served by an API built with Cloudflare Workers + D1.
 
-- **Producción**: https://anymoons.pages.dev
+- **Production**: https://anymoons.pages.dev
 - **API**: `api-anymoons.kael-iv22.workers.dev`
 - **DB**: Cloudflare D1 (`anymoons-db`)
-- **Plataforma**: Cloudflare Pages + Worker + D1
+- **Platform**: Cloudflare Pages + Worker + D1
 
 ---
 
-## Características
+## Features
 
-- **Fandubs**: catálogo de fan-doblajes de videos de YouTube con filtros por etiqueta.
-- **Fandubs clandestinos**: contenido exclusivo de la comunidad (no apto para plataformas) con reproductor propio.
-- **Redes sociales**: enlaces a las redes de la creadora con iconos reconocibles.
-- **Widget de Discord**: estado del servidor en vivo (miembros online, invitación y avatares).
-- **Avatar global**: logo/perfil de la creadora, configurable desde el panel.
-- **Panel de administración privado**: CRUD completo de fandubs, enlaces, clandestinos y avatar.
+- **Fandubs**: catalog of fan-dubs of YouTube videos with filters by tag.
+- **Clandestine fandubs**: community-exclusive content (not platform-safe) with its own player.
+- **Social media**: links to the creator's socials with recognizable icons.
+- **Discord widget**: live server status (online members, invite and avatars).
+- **Global avatar**: the creator's logo/profile, configurable from the panel.
+- **Private admin panel**: full CRUD for fandubs, links, clandestine content and avatar.
 
 ---
 
 ## Stack
 
-| Herramienta | Uso |
+| Tool | Purpose |
 |---|---|
-| HTML + Tailwind CSS + JS vanilla | Frontend (CDN de Tailwind, sin build) |
-| Cloudflare Pages | Deploy del frontend |
+| HTML + Tailwind CSS + vanilla JS | Frontend (Tailwind CDN, no build) |
+| Cloudflare Pages | Frontend deploy |
 | Cloudflare Workers | API (`api-anymoons`) |
-| Cloudflare D1 | Fandubs, enlaces, clandestinos y config |
+| Cloudflare D1 | Fandubs, links, clandestine and config |
 
-## Puesta en marcha
+## Getting started
 
-Frontend sin build: sírvelo estático o abre `index.html`.
+Frontend with no build: serve it statically or open `index.html`.
 
 API:
 
 ```bash
-# Configurar secretos (una vez)
+# Configure secrets (once)
 wrangler secret put ADMIN_PASSWORD
 
-# Deploy del Worker (con su D1)
+# Deploy the Worker (with its D1)
 wrangler deploy
 
-# Deploy del frontend a Pages
+# Deploy the frontend to Pages
 wrangler pages deploy . --project-name=anymoons
 ```
 
-La conig del worker (binding D1, rutas) vive en `wrangler.toml`.
+The worker config (D1 binding, routes) lives in `wrangler.toml`.
 
 ---
 
-## Estructura
+## Structure
 
 ```
-├── index.html           Portada: fandubs, clandestinos, redes y Discord
-├── video.html           Reproductor de contenido clandestino
-├── admin.html           Panel de administración privado
-├── css/style.css        Estilos (dark con glass en capa funcional)
+├── index.html           Home: fandubs, clandestine, socials and Discord
+├── video.html           Clandestine content player
+├── admin.html           Private admin panel
+├── css/style.css        Styles (dark with glass on the functional layer)
 ├── js/
 │   ├── config.js        API URL
-│   ├── public.js        Vistas públicas + widgets
-│   ├── admin.js         CRUD del panel
-│   └── video.js         Reproductor
+│   ├── public.js        Public views + widgets
+│   ├── admin.js         Panel CRUD
+│   └── video.js         Player
 └── worker/
-    ├── worker.js        API completa (público + admin)
-    └── wrangler.toml    Config del deploy
+    ├── worker.js        Full API (public + admin)
+    └── wrangler.toml    Deploy config
 ```
 
-## API del Worker
+## Worker API
 
-| Endpoint | Qué hace |
+| Endpoint | What it does |
 |---|---|
-| `/api/games` | Lista pública de fandubs |
-| `/api/clandestine` | Contenido clandestino |
-| `/api/links` | Redes sociales |
-| `/api/avatar` | Avatar global |
-| `/api/admin/*` | CRUD privado protegido con `X-Admin-Password` |
+| `/api/games` | Public list of fandubs |
+| `/api/clandestine` | Clandestine content |
+| `/api/links` | Social media |
+| `/api/avatar` | Global avatar |
+| `/api/admin/*` | Private CRUD protected with `X-Admin-Password` |
 
 ---
 
-## Licencia
+## License
 
-MIT — ver [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
 
-> Hecho con la ayuda de un compañero de código IA. ✨
+> Made with the help of an AI coding buddy. ✨

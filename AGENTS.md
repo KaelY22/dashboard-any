@@ -1,3 +1,5 @@
+> **Archived** — finished, no more changes (12-25).
+
 # DASHBOARD ANY (anymoons)
 
 Any's fanpage: YouTube fandubs, clandestine content, socials and Discord widget. Static frontend on Cloudflare Pages + API in a Worker + D1. Site: https://anymoons.pages.dev
